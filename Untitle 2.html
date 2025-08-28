@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oxypods</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: linear-gradient(to bottom, #007bff, #003f7f);
+      color: white;
+      text-align: center;
+    }
+
+    header {
+      background: #0056b3;
+      padding: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header h1 {
+      margin: 0;
+    }
+
+    nav {
+      margin: 1rem 0;
+    }
+
+    nav button {
+      margin: 0 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      background: white;
+      color: #0056b3;
+      transition: background 0.3s, color 0.3s, transform 0.2s;
+    }
+
+    nav button:hover {
+      background: #0056b3;
+      color: white;
+      transform: scale(1.05);
+    }
+
+    section {
+      display: none;
+      padding: 2rem;
+      max-width: 800px;
+      margin: auto;
+      background: rgba(0,0,0,0.4);
+      border-radius: 12px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    section.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    section img {
+      width: 100%;
+      max-height: 400px;
+      object-fit: contain;
+      margin-top: 1rem;
+      border-radius: 10px;
+      background: white;
+      padding: 10px;
+    }
+
+    .carbon-number {
+      font-size: 4rem;
+      font-weight: bold;
+      color: #ff4d4d;
+      background: white;
+      border-radius: 50%;
+      display: inline-block;
+      padding: 30px;
+      margin-top: 20px;
+      transition: transform 0.3s ease;
+    }
+
+    .carbon-number.refresh {
+      transform: scale(1.2);
+    }
+
+    .refresh-btn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      background: #ffcc00;
+      color: #003f7f;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .refresh-btn:hover {
+      background: #ffaa00;
+      transform: scale(1.05);
+    }
+
+    /* Products Section */
+    .products-container {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .product-card {
+      background: white;
+      color: #003f7f;
+      padding: 15px;
+      border-radius: 12px;
+      width: 200px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .counter {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 10px;
+      gap: 10px;
+    }
+
+    .counter button {
+      background: #0056b3;
+      color: white;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .counter button:hover {
+      background: #003f7f;
+    }
+
+    .counter span {
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .cart-total {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #ffcc00;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Oxypods</h1>
+    <nav>
+      <button onclick="showSection('home')">Home</button>
+      <button onclick="showSection('about')">About Us</button>
+      <button onclick="showSection('how')">How it works</button>
+      <button onclick="showSection('carbon')">Carbon Levels</button>
+      <button onclick="showSection('products')">Products</button>
+      <button onclick="showSection('data')">Data</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Home -->
+    <section id="home" class="active">
+      <h2>Welcome to Oxypods</h2>
+      <p>
+        Innovative solutions for cleaner air and a healthier planet.  
+        Discover how Oxypods can transform polluted air into fresh oxygen.  
+      </p>
+      <img src="https://picsum.photos/seed/home/800/300" alt="Nature and technology">
+    </section>
+
+    <!-- About Us -->
+    <section id="about">
+      <h2>About Us</h2>
+      <p>
+        We are Oxypods, and our goal is to solve a major problem in Asia and the entire world.
+        The carbon coming from the factories is making humans develop health effects
+        and sometimes causing death. We are going to solve this with our solution, Oxypods!
+      </p>
+      <img src="https://picsum.photos/seed/city/800/300" alt="City pollution">
+    </section>
+
+    <!-- How it Works -->
+    <section id="how">
+      <h2>How it works</h2>
+      <p>
+        Our product sucks in carbon and converts it to oxygen.  
+        It also has a fire detector inbuilt.  
+        The inbuilt carbon level tracker is powered by next-gen AI which checks the carbon levels in the air around the device.
+      </p>
+      <img src="https://picsum.photos/seed/air/800/300" alt="Air purifier concept">
+    </section>
+
+    <!-- Carbon Levels -->
+    <section id="carbon">
+      <h2>Carbon Levels</h2>
+      <div class="carbon-number" id="carbonValue">--%</div>
+      <p>Current carbon levels around you.</p>
+      <button class="refresh-btn" onclick="refreshCarbon()">Refresh Levels</button>
+      <img src="https://picsum.photos/seed/forest/800/300" alt="Forest clean air">
+    </section>
+
+    <!-- Products -->
+    <section id="products">
+      <h2>Products</h2>
+      <div class="products-container">
+        <div class="product-card">
+          <img src="https://gardenmaking.com/wp-content/uploads/640px-20080406-Russett-Mossinthenaturereserve3.jpg" alt="Moss">
+          <h3>Moss</h3>
+          <p>Price: 19 AED</p>
+          <div class="counter">
+            <button onclick="changeQuantity('moss', -1, 19)">-</button>
+            <span id="moss-count">0</span>
+            <button onclick="changeQuantity('moss', 1, 19)">+</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <img src="https://climate.mit.edu/sites/default/files/styles/header_bg/public/2024-02/16254328217_78f31373c5_3k.jpg?h=7e2db6ed&itok=BtPJWhE4" alt="Biochar">
+          <h3>Biochar</h3>
+          <p>Price: 25 AED</p>
+          <div class="counter">
+            <button onclick="changeQuantity('biochar', -1, 25)">-</button>
+            <span id="biochar-count">0</span>
+            <button onclick="changeQuantity('biochar', 1, 25)">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="cart-total">
+        Total: <span id="cart-total">0</span> AED
+      </div>
+    </section>
+
+    <!-- Data -->
+    <section id="data">
+      <h2>Data</h2>
+      <p>This chart shows deaths over time caused by air pollution and related factors.</p>
+      <img src="IMG_9354.jpg" alt="Deaths chart">
+    </section>
+  </main>
+
+  <script>
+    let cart = {
+      moss: 0,
+      biochar: 0,
+      total: 0
+    };
+
+    function showSection(id) {
+      document.querySelectorAll("section").forEach(sec => {
+        sec.classList.remove("active");
+      });
+      const activeSec = document.getElementById(id);
+      activeSec.classList.add("active");
+
+      if (id === "carbon") {
+        refreshCarbon();
+      }
+    }
+
+    function refreshCarbon() {
+      const randomValue = Math.floor(Math.random() * 100) + 1;
+      const carbonEl = document.getElementById("carbonValue");
+      carbonEl.textContent = randomValue + "%";
+      carbonEl.classList.add("refresh");
+      setTimeout(() => carbonEl.classList.remove("refresh"), 300);
+    }
+
+    function changeQuantity(product, amount, price) {
+      const counter = document.getElementById(product + "-count");
+      let current = parseInt(counter.textContent);
+      current = Math.max(0, current + amount); // prevent negative
+      counter.textContent = current;
+
+      cart[product] = current;
+      updateCartTotal();
+    }
+
+    function updateCartTotal() {
+      let total = (cart.moss * 19) + (cart.biochar * 25);
+      cart.total = total;
+      document.getElementById("cart-total").textContent = total;
+    }
+  </script>
+</body>
+</html>
